@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>강남 직장인 침투 — 조사 + 실행 (종합) · 미례국밥 강남삼성타운직영점</title>
+<style>
+  :root {
+    --bg: #0f0f0f; --fg: #f5f5f5; --muted: #9ca3af; --line: #2a2a2a; --card: #161616;
+    --accent: #ff5a36; --accent-soft: #ffd5cc; --accent-dim: rgba(255,90,54,0.12);
+    --warm: #ffb547; --ok: #34d399; --info: #60a5fa; --pink: #f472b6; --violet: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg);
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+    line-height: 1.7; font-size: 16px; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent-soft); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 56px 32px 120px; }
+
+  .brand-bar { display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 0 24px; border-bottom: 1px solid var(--line); margin-bottom: 56px; }
+  .brand-bar .logo { font-weight: 700; letter-spacing: 0.16em; font-size: 14px; }
+  .brand-bar .doc { font-size: 13px; color: var(--muted); }
+
+  .cover { padding: 24px 0 60px; border-bottom: 1px solid var(--line); margin-bottom: 40px; }
+  .cover .kicker { color: var(--accent); font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 28px; }
+  .cover h1 { font-size: 54px; line-height: 1.1; font-weight: 800; margin: 0 0 28px; letter-spacing: -0.025em; }
+  .cover h1 em { font-style: normal; color: var(--accent); }
+  .cover .lead { font-size: 18px; color: var(--muted); max-width: 820px; margin: 0 0 40px; line-height: 1.65; }
+  .cover .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .cover .meta .box { padding: 18px 20px; background: var(--card); border-radius: 12px; border: 1px solid var(--line); }
+  .cover .meta .box .label { font-size: 11px; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 6px; }
+  .cover .meta .box .value { font-size: 15px; font-weight: 600; }
+  .cover .note { font-size: 12px; color: var(--muted); margin-top: 28px; padding: 10px 14px;
+    background: rgba(96,165,250,0.06); border-left: 2px solid var(--info); border-radius: 0 6px 6px 0; }
+
+  .part { font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 800;
+    color: var(--bg); background: var(--accent); display: inline-block; padding: 6px 16px; border-radius: 6px; margin: 64px 0 0; }
+  section { padding: 40px 0 56px; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+  section .q { color: var(--accent); font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; margin-bottom: 10px; }
+  section h2 { font-size: 34px; line-height: 1.2; font-weight: 800; margin: 0 0 22px; letter-spacing: -0.02em; max-width: 900px; }
+  section h2 em { font-style: normal; color: var(--accent); }
+  section h3 { font-size: 21px; font-weight: 700; margin: 40px 0 14px; letter-spacing: -0.01em; }
+  section h4 { font-size: 16px; font-weight: 700; margin: 26px 0 10px; color: var(--accent-soft); }
+  section p { color: #d4d4d4; max-width: 900px; margin: 0 0 18px; }
+  section ul { padding-left: 22px; color: #d4d4d4; }
+  section li { margin-bottom: 8px; }
+  section strong { color: var(--accent-soft); font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 13px; }
+  table th, table td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  table th { color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+  table tr:last-child td { border-bottom: none; }
+  table tbody tr:hover { background: rgba(255,255,255,0.02); }
+  table .center { text-align: center; }
+  .dot { color: var(--accent); font-weight: 700; }
+  .badge { display: inline-block; font-size: 10px; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; font-weight: 700; white-space: nowrap; }
+  .b-ok { background: rgba(52,211,153,0.14); color: var(--ok); }
+  .b-warn { background: rgba(255,181,71,0.14); color: var(--warm); }
+  .b-mut { background: rgba(156,163,175,0.14); color: var(--muted); }
+  .star { color: var(--accent); font-weight: 800; }
+  .ev { font-size: 16px; font-weight: 800; }
+  .ev.go { color: var(--ok); } .ev.mid { color: var(--warm); } .ev.no { color: var(--muted); }
+
+  .insight { padding: 20px 24px; background: var(--card); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; margin: 22px 0; }
+  .insight .lbl { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 8px; }
+  .insight p { margin: 0; color: var(--fg); font-size: 14.5px; max-width: none; }
+  .insight.ok { border-left-color: var(--ok); } .insight.ok .lbl { color: var(--ok); }
+  .insight.warn { border-left-color: var(--warm); } .insight.warn .lbl { color: var(--warm); }
+  .insight.info { border-left-color: var(--info); } .insight.info .lbl { color: var(--info); }
+
+  .two { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 24px 0; }
+  .card2 { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .card2 .lbl { color: var(--accent); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; }
+  .card2 h4 { font-size: 16px; font-weight: 700; margin: 0 0 10px; color: var(--fg); }
+  .card2 p { font-size: 13.5px; color: #d4d4d4; margin: 0; max-width: none; }
+
+  .tmpl { background: #0a0a0a; border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px;
+    font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 12.5px; color: #cfcfcf; line-height: 1.7; white-space: pre-wrap; margin: 18px 0; }
+  .tmpl b { color: var(--accent-soft); font-weight: 600; }
+
+  .checklist { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px 26px; margin: 22px 0; }
+  .checklist li { color: #d4d4d4; font-size: 14px; margin-bottom: 9px; }
+
+  .sources { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; margin: 24px 0; }
+  .sources .lbl { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+  .sources ul { margin: 0; padding-left: 18px; }
+  .sources li { font-size: 12px; color: #b8b8b8; margin-bottom: 4px; line-height: 1.55; }
+
+  .closing { padding: 60px 0 0; }
+  .closing h2 { font-size: 38px; font-weight: 800; margin: 0 0 18px; letter-spacing: -0.025em; line-height: 1.15; border: none; }
+  .closing p { color: var(--muted); font-size: 16px; max-width: 820px; }
+
+  @media print {
+    body { background: white; color: black; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    section { break-inside: avoid; padding: 30px 0; }
+    .insight, .card2, .tmpl, .checklist, table { break-inside: avoid; }
+  }
+  @media (max-width: 820px) {
+    .wrap { padding: 32px 18px 80px; }
+    .cover h1 { font-size: 32px; } section h2 { font-size: 24px; }
+    .cover .meta, .two { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand-bar">
+    <div class="logo">HIZ · 미례국밥</div>
+    <div class="doc">강남 직장인 침투 — 조사 + 실행 (종합) · 내부용 · 2026-05-27</div>
+  </div>
+
+  <div class="cover">
+    <div class="kicker">내부용 · 강남 직장인 침투 — 조사에서 실행까지</div>
+    <h1>정보는 온라인에서,<br><em>수요는 회사에서.</em></h1>
+    <p class="lead">큰 전략은 하나 — 미례를 <strong>"강남에서 다들 찾는 맛집"으로 인식</strong>시킨다. 이 페이지는 그 전략과, 그것을 떠받치는 조사(정보 채널·입주 회사·경쟁·줄서기 앱·검색)와 실행 계획을 한 장에 담았다. 미례국밥 강남삼성타운직영점(서초대로74길 23, 6월 오픈).</p>
+    <div class="meta">
+      <div class="box"><div class="label">매장</div><div class="value">미례국밥 강남삼성타운직영점</div></div>
+      <div class="box"><div class="label">위치</div><div class="value">서초대로74길 23 · 강남역 도보 3분</div></div>
+      <div class="box"><div class="label">오픈</div><div class="value">2026년 6월</div></div>
+      <div class="box"><div class="label">시그니처</div><div class="value">얼큰돼지우동</div></div>
+    </div>
+    <div class="note">HIZ 내부용. 1차 소스 + WebSearch 다중 병렬 조사. 추측 배제, 미확인은 (미확인)/현장 확인은 (확인 필요). <strong>회사 실명·컨택 템플릿·앱 견적·수수료는 내부 한정 — 클라 자료엔 전략 수준만.</strong> 원본 MD: <code>강남직장인_침투조사_종합_260527.md</code> · <code>강남직장인_액션플랜_260527.md</code></div>
+  </div>
+
+  <!-- 위치 -->
+  <section>
+    <div class="q">위치</div>
+    <h2>매장은 <em>강남역 ↔ 삼성타운 동선의 정중앙</em></h2>
+    <p>서초대로74길 23 = <strong>「서초타운트라팰리스」</strong>(주상복합) 저층 상가 추정. <strong>강남역 도보 3분.</strong> 같은 74길에 삼성타운(4·11·14) ── <strong>미례(23)</strong> ── 엔데버빌딩(45) ── 롯데골드로즈(51)가 일렬. CLAUDE.md "서초역 인접"이나 실측은 강남역이 더 가깝다. (정확 호실·층 = 확인 필요)</p>
+  </section>
+
+  <div class="part">■ 전략</div>
+
+  <!-- 전략 -->
+  <section>
+    <div class="q">큰 목표</div>
+    <h2>"강남에서 다들 찾는 <em>부산 국밥 맛집</em>"으로 인식시킨다</h2>
+    <p>모든 액션의 목적은 하나 — 미례를 <strong>"많이 찾는 맛집"으로 인식</strong>시키는 것. 인식은 수요가 눈에 보일 때 생긴다: 붐비는 점심 · 쌓이는 리뷰·저장 · 검색 상위 · 단체 예약 가득 · 화제 릴스. 그래서 채널·영업·메뉴는 따로 노는 할 일이 아니라, 전부 이 한 인식을 떠받치는 역할을 나눠 맡는다.</p>
+
+    <div class="insight"><div class="lbl">왜 경쟁자가 못 따라오나</div><p>안목(미쉐린) = 강남대로 동측·긴 웨이팅이라 직장인 점심엔 부적합 · 노포(이가·현대옥) = 작아서 단체·예약 못 받음 · 미례 = <strong>직영 대형 매장 + 12시 전 단체 입장 보장 + 식권/직원 할인 인프라</strong>. 이건 메뉴가 아니라 <strong>운영·규모</strong>라서 따라 하기 어렵다 = 우리가 가질 수 있는 빈자리.</p></div>
+
+    <h3>한 목표 아래 세 역할 + 운영</h3>
+    <div class="two">
+      <div class="card2"><div class="lbl">① 연료 — 매일 붐비게</div><h4>회사 단위 점심·단체</h4><p>바이럴은 운이지만 회사 단체·점심 수요는 통제 가능 → <strong>매장이 늘 차 보이게</strong> 평일마다 깔아준다. 인기를 "척"이 아니라 진짜로 만드는 바닥. (여름 국밥 비수기도 단체·예약은 덜 흔들림)</p></div>
+      <div class="card2"><div class="lbl">② 확성기 — 붐빔을 인식으로</div><h4>맛집 계정·플레이스·릴스</h4><p>실제 붐빔을 "다들 가는 집"으로 키운다. 저장·리뷰·검색 상위 = "많이 찾는다"는 신호 그 자체.</p></div>
+      <div class="card2"><div class="lbl">③ 화제 폭발 — 화제 한 방</div><h4>얼큰돼지우동 폭발</h4><p>시그니처 행동 밈·릴스로 "화제의 집" 점프. 덱의 한 방 모멘트가 여기 연결.</p></div>
+      <div class="card2"><div class="lbl">받쳐주는 운영</div><h4>줄↔편의 · 메뉴</h4><p>붐벼 보이게 하되 핵심 고객은 빠르게. 여름 냉메뉴·중간 가격·정기권으로 수요와 재방문을 지탱.</p></div>
+    </div>
+
+    <div class="insight warn"><div class="lbl">핵심 설계 — 줄 ↔ 편의 (충돌 해결)</div><p>"많이 찾는 맛집"의 대표 신호는 <strong>줄</strong>이다. 그런데 직장인 점심엔 줄 = 이탈. 그래서 <strong>바깥엔 "줄 서는 화제의 집"(붐빈다는 증거)으로 보이게 하고, 직장인·회사 단체는 예약·단체석으로 웨이팅 없이 우회</strong>시킨다. 줄은 인증샷·콘텐츠로 살려 인식을 키우고, 우리 핵심 고객은 빠른 길로. → "줄 서는 인기"와 "직장인 편의"를 동시에.</p></div>
+
+    <h3>액션 점검 — 기존은 충분한가</h3>
+    <p>기존 액션을 위 세 역할로 줄 세워 보니: <strong>① 연료(수요 만들기)와 ② 확성기 채널 세팅은 촘촘</strong>한데, 정작 큰 전략의 핵심인 <strong>"붐빔을 인식으로 키우는 붐빈다는 증거 콘텐츠"와 "화제 한 방(화제 폭발)"이 비어 있었다.</strong> 그래서 아래 5개를 보강한다(상세는 실행 계획 E).</p>
+    <table>
+      <thead><tr><th>신규 보강 액션</th><th class="center">역할</th><th>왜 필요한가</th></tr></thead>
+      <tbody>
+        <tr><td><strong>N1 오픈 첫 줄 만들기</strong> — 오픈 3~7일 집중(첫 100명 굿즈·맛집 인플 점심 초청·오픈 첫날 손님 몰기)</td><td class="center">연료+화제 폭발</td><td>"오픈부터 줄 서는 집"이라는 첫 붐빈다는 증거. 덱 액션01·03 연결</td></tr>
+        <tr><td><strong>N2 "줄 서는 화제의 집" 콘텐츠</strong> — 피크 만석·단체·웨이팅 장면을 저장각 릴스·인증으로</td><td class="center">확성기</td><td>붐빔을 인식으로 퍼뜨리기. 기존 "웨이팅 없는 시간대"(A3)는 직장인 전용 안내로 분리</td></tr>
+        <tr><td><strong>N3 "많이 찾는" 신호 가시화</strong> — NP 리뷰·저장 수·다이닝코드 순위·재방문율 누적·관리(KPI)</td><td class="center">확성기</td><td>"많이 찾는다"를 숫자 증거로. 인기 신호 자체가 다음 손님을 부름</td></tr>
+        <tr><td><strong>N4 "강남 직장인 점심 성지" 손님·직원 후기</strong> — 회사 단체·직원 자발 인증 유도("우리 회사 다 가는 집")</td><td class="center">확성기</td><td>단체 만족 → 직원 발화 → 인식 확산(대가성 X = 합법)</td></tr>
+        <tr><td><strong>N5 얼큰돼지우동 화제 한 방</strong> — 시그니처 행동 밈 릴스 1건(한촌설렁탕식)</td><td class="center">화제 폭발</td><td>인식을 단숨에 점프시키는 화제. 덱 한 방 모멘트와 직장인 plan을 잇는 고리</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="part">■ 조사</div>
+
+  <!-- Q1 -->
+  <section>
+    <div class="q">질문 1 · 정보 채널</div>
+    <h2>직장인은 맛집 정보를 <em>어디서 얻나</em></h2>
+    <p><strong>결론:</strong> 점심 발견 = <strong>인스타(발견) → 네이버·다이닝코드(검증) 2단 흐름</strong>. 당근은 반경 상주 직장인 보강. 블라인드·슬랙은 직접 운용 불가 → "공유당하는 콘텐츠"로 간접. 잡플래닛·PUBLY·롱블랙은 점심 채널 아님.</p>
+    <table>
+      <thead><tr><th>채널</th><th class="center">점심 실효</th><th>근거</th><th class="center">직접 운용</th></tr></thead>
+      <tbody>
+        <tr><td><strong>인스타 저장·릴스</strong></td><td class="center"><span class="ev go">◎</span></td><td>20·30대 #강남역맛집·릴스 탐색. 발견 1순위</td><td class="center">가능</td></tr>
+        <tr><td><strong>네이버+다이닝코드·식신</strong></td><td class="center"><span class="ev go">◎</span></td><td>평점·리뷰·예약 검증 종착점(강남역 점심 738곳)</td><td class="center">가능</td></tr>
+        <tr><td><strong>당근 반경광고</strong></td><td class="center"><span class="ev go">◎</span></td><td>반경 300m~1.5km. 단 거주·상주자 기준</td><td class="center">가능</td></tr>
+        <tr><td>사내 슬랙</td><td class="center"><span class="ev mid">○</span></td><td>점심봇 실재하나 폐쇄형 → 직접 침투 불가</td><td class="center">간접</td></tr>
+        <tr><td>블라인드</td><td class="center"><span class="ev mid">○</span></td><td>자생 추천 약함. 광고=역풍</td><td class="center">모니터링</td></tr>
+        <tr><td>잡플래닛 / PUBLY / 롱블랙</td><td class="center"><span class="ev no">✗</span></td><td>커리어·지식 구독. 점심 채널 아님(롱블랙=브랜드 PR 별도)</td><td class="center">—</td></tr>
+      </tbody>
+    </table>
+    <p><strong>인스타 콘텐츠 올리기 계정</strong>: @seoulhotple(513K)·@seoul_life___(219K)·<a href="https://www.instagram.com/tasty.gangnam/">@tasty.gangnam</a>(151K, 강남 전문)·@bestgreedfood(99K). 강남·서초 점심 전용 단일 계정은 미발굴 → #강남점심·#서초맛집 태그 직접 탐색.</p>
+  </section>
+
+  <!-- Q2 -->
+  <section>
+    <div class="q">질문 2 · 단체수요</div>
+    <h2>반경 500m 회사 단체수요를 <em>어떻게 뚫나</em></h2>
+    <div class="insight warn"><div class="lbl">빌딩 라벨</div><p>74길 4 = 삼성생명 서초타워(A동) / 74길 11 = 삼성전자빌딩(C동) / 74길 14 = <strong>더에셋(=삼성화재 서초타워, B동)</strong> — 헤이딜러·지멘스·피플펀드가 모두 이 건물.</p></div>
+    <table>
+      <thead><tr><th>빌딩</th><th>위치</th><th class="center">구내식당</th><th class="center">점심 타겟</th></tr></thead>
+      <tbody>
+        <tr><td>삼성생명 서초타워(A)</td><td>74길 4</td><td class="center">○</td><td class="center">삼성 외 회사만 ◎</td></tr>
+        <tr><td><strong>더에셋=삼성화재(B)</strong></td><td>74길 14</td><td class="center">○</td><td class="center"><span class="dot">삼성 외 회사 ◎</span></td></tr>
+        <tr><td>삼성전자빌딩(C)</td><td>74길 11</td><td class="center">○</td><td class="center">△ 삼성 회사</td></tr>
+        <tr><td><strong>엔데버빌딩</strong></td><td>74길 45</td><td class="center">✗</td><td class="center"><span class="dot">◎</span></td></tr>
+        <tr><td><strong>강남빌딩</strong>(서초대로396)</td><td>강남역 8번 ~5분</td><td class="center">✗</td><td class="center"><span class="dot">◎</span></td></tr>
+        <tr><td><strong>플래티넘타워</strong>(398)</td><td>강남역 8번 ~5분</td><td class="center">✗</td><td class="center"><span class="dot">◎</span></td></tr>
+      </tbody>
+    </table>
+    <p>삼성 사옥(약 2만 명)은 구내식당 보유 → 평일 점심은 <strong>삼성이 아닌 입주 회사</strong>가 타겟. 구내식당 없는 여러 회사가 함께 쓰는 빌딩·공유오피스가 점심 단체수요 최우선.</p>
+
+    <h3>확인된 입주사 (영업 타겟)</h3>
+    <p><span class="badge b-ok">확정</span> 현 입주 확인 · <span class="badge b-warn">재확인</span> 매각·과거 자료 · <span class="badge b-mut">추정</span> 단일 출처. 삼성 회사는 점심 제외(회식만).</p>
+    <table>
+      <thead><tr><th>회사</th><th>업종</th><th>빌딩·층</th><th class="center">상태</th></tr></thead>
+      <tbody>
+        <tr><td><strong>헤이딜러</strong>(PRND) <span class="star">★</span></td><td>중고차 IT(100~300명)</td><td>더에셋 8층</td><td class="center"><span class="badge b-ok">확정</span></td></tr>
+        <tr><td><strong>지멘스 헬시니어스</strong> <span class="star">★</span></td><td>외국계 의료기기</td><td>더에셋 10층</td><td class="center"><span class="badge b-ok">확정</span></td></tr>
+        <tr><td><strong>피플펀드</strong> <span class="star">★</span></td><td>핀테크</td><td>더에셋 16층</td><td class="center"><span class="badge b-ok">확정</span></td></tr>
+        <tr><td><strong>아디다스코리아</strong> <span class="star">★</span></td><td>외국계(4개 층 대규모)</td><td>삼성생명타워 22~25층</td><td class="center"><span class="badge b-ok">확정</span></td></tr>
+        <tr><td><strong>법무법인 동인</strong> <span class="star">★</span></td><td>대형 로펌(회식 수요)</td><td>삼성생명타워 15·17·18·19층</td><td class="center"><span class="badge b-ok">확정</span></td></tr>
+        <tr><td>매드업</td><td>광고·마케팅</td><td>삼성생명타워 20층</td><td class="center"><span class="badge b-ok">확정</span></td></tr>
+        <tr><td><strong>버드뷰</strong>(화해)·<strong>모티프</strong>(AI)·굿루브</td><td>뷰티플랫폼·AI·유통</td><td>강남빌딩(396) 19·7층</td><td class="center"><span class="badge b-ok">확정</span></td></tr>
+        <tr><td><strong>베네통코리아</strong>·디디이핀테크·닥터볼프</td><td>패션·핀테크·제약</td><td>플래티넘타워(398) 14~16·7·4층</td><td class="center"><span class="badge b-ok">확정</span></td></tr>
+        <tr><td>잡코리아 D&amp;T / 네이버 / 현대카드</td><td>HR테크·IT·금융</td><td>더에셋(층 미확인)</td><td class="center"><span class="badge b-warn">재확인</span></td></tr>
+        <tr><td>데브게이트</td><td>IT 개발</td><td>엔데버빌딩 B1</td><td class="center"><span class="badge b-mut">추정</span></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px;color:var(--muted);">공유오피스 3곳(스파크플러스 강남2·패스트파이브 강남3·리저스) 개별 입주사는 운영사 비공개 → 1층 안내판·커뮤니티 매니저·현장 확인. (강남N타워=강남대로 동측 분리·동익성봉=잡코리아 본사·마제스타=반경 1km+ 제외)</p>
+  </section>
+
+  <!-- 경쟁 -->
+  <section>
+    <div class="q">경쟁 · 공급측</div>
+    <h2>점심 경쟁 식당 — <em>중간 가격 정통 자리가 비어 있다</em></h2>
+    <table>
+      <thead><tr><th>상호</th><th>종류</th><th>1인 점심값</th><th>권역</th></tr></thead>
+      <tbody>
+        <tr><td>안목 강남역삼점</td><td>부산 돼지국밥(미쉐린)</td><td>13,000~17,000 <span class="badge b-warn">高</span></td><td>언주로520·동측(보행권 분리)</td></tr>
+        <tr><td>부산아지매국밥(서초역점)</td><td>부산국밥 프랜차이즈</td><td>~10,000 中</td><td>서초역·다점포</td></tr>
+        <tr><td>이가돼지국밥 서초역점</td><td>돼지국밥</td><td>~7,500대(확인필요)</td><td>서초역</td></tr>
+        <tr><td>현대옥(신논현)</td><td>콩나물+돼지국밥</td><td>~9,000 中저</td><td>신논현</td></tr>
+        <tr><td>이여곰탕</td><td>곰탕(단체·예약 가능)</td><td>(확인필요)</td><td>서초역</td></tr>
+        <tr><td>조양관 한정식</td><td>한우 코스(단체)</td><td>高</td><td><strong>74길 29(바로 옆)</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="insight"><div class="lbl">빈틈 = 미례 자리</div><p>경쟁이 <strong>저가 노포(7,500~9,000) ↔ 미쉐린 안목(13,000+)</strong>으로 양극화. 그 사이 <strong>중간 가격(10,000~12,000) 정통 + 단체 + 웨이팅 없음 + 얼큰돼지우동 고유메뉴</strong> 자리가 비어 있다(서초역 서측 보행권). 안목은 동측·웨이팅 부담 → "직영 대형·단체 예약·빠른 착석"으로 약점 공략.</p></div>
+    <div class="insight warn"><div class="lbl">⚠️ 가장 중요한 리스크 — 여름 오픈</div><p>6~8월 오픈인데 <strong>직장인 여름 점심 1위 = 냉면 69.8%</strong>(잡코리아). 뜨거운 국밥 비수기. 인근 광화문미진(메밀 ★4.7)·뱅뱅막국수(★4.5)가 여름 파이 잠식. → <strong>밀면/냉메뉴(또는 얼큰돼지우동 냉·비빔 변주) 오픈 라인업 필수</strong> + "에어컨·빠른 점심" 메시지. (확인 필요: 미례 메뉴에 밀면 존재 여부)</p></div>
+  </section>
+
+  <!-- 줄서기 앱 + 검색 -->
+  <section>
+    <div class="q">도구 · 검색</div>
+    <h2>줄서기 앱과 <em>검색 키워드</em></h2>
+    <div class="two">
+      <div class="card2"><div class="lbl">웨이팅 구현 (2단)</div><h4>네이버 예약 + 캐치테이블</h4><p><strong>네이버 예약</strong>(무과금·검색노출, 11:30~12:00 단체 슬롯) = "12시 전 단체 입장 보장"의 본체. 못 잡은 예약 없이 온 손님은 <strong>캐치테이블 웨이팅</strong>(30·40대 직장인 강함, 알림톡 호출, 월 3.3~9.9만)으로 흡수. 테이블링=젊은층·소비자 과금이라 적합도 낮음.</p></div>
+      <div class="card2"><div class="lbl">검색 키워드</div><h4>"서초/강남 돼지국밥" 선점</h4><p>정확 검색량은 키워드도구 로그인 필요(미확인). 다이닝코드 등록수 대신 보는 지표 = 강남역 점심 738곳, <strong>강남 돼지국밥 74곳·서초 돼지국밥 18곳(풀 얕음 → 상위 진입 쉬움)</strong>. 우선순위: ① 서초/강남 돼지국밥(선점) → ② 얼큰돼지우동(KPI) → ③ 서초역/강남역 점심(볼륨) → ④ 단체 점심 롱테일.</p></div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);">직장인 실사용 패턴: 오전 11시경 원격 대기 등록 → 점심 맞춰 입장(알림톡 호출). 캐치테이블 제휴 7,000여 곳·도입매장 전년比 +235%로 강남권 보급률 높음(추정).</p>
+  </section>
+
+  <div class="part">■ 실행 계획</div>
+
+  <!-- A -->
+  <section>
+    <div class="q">A · 줄↔편의 · 점심 운영</div>
+    <h2>핵심 고객은 <em>웨이팅 없이</em></h2>
+    <table>
+      <thead><tr><th>액션</th><th>실행</th><th>타이밍</th></tr></thead>
+      <tbody>
+        <tr><td><strong>A1 네이버 예약 단체 슬롯</strong></td><td>11:30~12:00 단체석 예약 슬롯 + "12시 전 도착 단체 자리 보장" 오퍼</td><td>오픈 전 6/1주</td></tr>
+        <tr><td><strong>A2 캐치테이블 웨이팅</strong></td><td>예약 없이 온 손님 대기 원격화·알림톡 호출. 오픈 초 "선착순 무료" 확인</td><td>오픈 전~직후</td></tr>
+        <tr><td><strong>A3 직장인 전용 "예약·시간대" 안내</strong></td><td>직장인에겐 "예약하면 웨이팅 없이"·"11:30 한산" 안내 <strong>(일반 노출용 '줄 서는 화제' 콘텐츠는 N2)</strong></td><td>오픈 직후</td></tr>
+        <tr><td><strong>A4 1인 세트 + 포장 선주문</strong></td><td>회전·1인 점심값 최적화 세트 + 네이버 주문(QR·미리주문·포장)</td><td>오픈 전 메뉴 확정</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- B -->
+  <section>
+    <div class="q">B · 확성기 (발견→검증)</div>
+    <h2>온라인에서 <em>발견되고 검증되게</em></h2>
+    <ul>
+      <li><strong>B1 키워드 선점</strong> — "서초 돼지국밥"(18곳)·"강남 돼지국밥"(74곳) 먼저 점유 → "강남역 점심"(738곳) 누적. (5월 KPI 돼지우동 280→500 병행)</li>
+      <li><strong>B2 인스타 콘텐츠 올리기</strong> — @tasty.gangnam·@seoulhotple 협찬 + "강남역 5분 부산식 돼지국밥/얼큰돼지우동" 릴스 1포맷 반복</li>
+      <li><strong>B3 네이버 플레이스 검증</strong> — 리뷰·블로그 체험단(5월 40인+) → 다이닝코드 "강남역/서초역 점심" 순위 진입</li>
+      <li><strong>B4 당근</strong> 비즈프로필 + 반경 점심 소식발행(보조) · <strong>B5 블라인드</strong> 자연 언급 모니터링만(자작·대가성 = 표시광고법 위반)</li>
+    </ul>
+  </section>
+
+  <!-- C -->
+  <section>
+    <div class="q">C · 연료 (회사 단위 영업)</div>
+    <h2>명단을 <em>컨택으로</em> — 매일 붐비게</h2>
+    <table>
+      <thead><tr><th>액션</th><th>타겟</th><th>실행</th></tr></thead>
+      <tbody>
+        <tr><td><strong>C1 공유오피스 일괄 제휴</strong></td><td>스파크플러스 강남2·패스트파이브 강남3·리저스</td><td>커뮤니티 매니저 → 입주사 일괄 점심 제휴</td></tr>
+        <tr><td><strong>C2 더에셋 삼성 외 회사 제안 메일</strong></td><td>헤이딜러·지멘스·피플펀드(74길14)</td><td>제안 1장 → 부서 5~7인 시식 초청</td></tr>
+        <tr><td><strong>C3 여러 회사 입주 빌딩 영업</strong></td><td>버드뷰·모티프·베네통·디디이핀테크</td><td>식권대장 가맹 경유 + 직원 할인</td></tr>
+        <tr><td><strong>C4 로펌 회식 코스</strong></td><td>법무법인 동인</td><td>저녁 회식 코스(부산 정통+반주)</td></tr>
+        <tr><td><strong>C5 식권대장/비플 가맹</strong></td><td>반경 도입 기업</td><td>'사장님' 앱 가맹(수수료 ~5%)</td></tr>
+        <tr><td><strong>C6 삼성 권역 오프라인</strong></td><td>삼성생명·화재·증권(Knox 폐쇄망)</td><td>1층 배너·종이 쿠폰+블라인드 자생(회식·저녁)</td></tr>
+      </tbody>
+    </table>
+    <div class="tmpl">[미례국밥 강남삼성타운직영점] 단체 점심·회식 제휴 제안
+· 위치: 서초대로74길 23 (귀사 도보 O분, 강남역 3분)
+· 부산 본점 시그니처 — <b>얼큰돼지우동 / 돼지국밥</b>
+▸ 제휴 3종(택1·조합): ① 식권대장/비플 가맹 ② 사번·명함 직원 할인 ③ 단체 런치/회식 패키지
+▸ 핵심 약속: "<b>웨이팅 없이 12시 전 단체 입장 보장 + 법인 결제</b>"
+▸ 제안: 부서 점심 5~7인 무료 시식 초청 (오픈 후 O월)
+연락처 / 메뉴·가격표 1장 첨부</div>
+    <p style="font-size:13px;color:var(--muted);">컨택 시퀀스: ① 공유오피스 3곳 → ② 더에셋 삼성 외 회사·엔데버 소형 → ③ 강남빌딩·플래티넘(여러 회사 입주) → ④ 로펌(회식)·삼성(오프라인).</p>
+  </section>
+
+  <!-- D -->
+  <section>
+    <div class="q">D · 받쳐주는 운영 (메뉴·계절)</div>
+    <h2>경쟁·계절에 <em>맞춰 운영</em></h2>
+    <div class="two">
+      <div class="card2"><div class="lbl">D1 여름 냉 라인업</div><h4>밀면/냉메뉴 필수</h4><p>6~8월 국밥 비수기. 부산국밥집 표준인 밀면 또는 얼큰돼지우동 냉·비빔 변주를 오픈 라인업에.</p></div>
+      <div class="card2"><div class="lbl">D2 중간 가격 정통 자리</div><h4>10,000~12,000원대</h4><p>가성비 노포와 안목 사이 빈 구간. "맛·격은 안목급, 가격은 직장인 허용선".</p></div>
+      <div class="card2"><div class="lbl">D3 단골 만들기</div><h4>점심 정기권·스탬프</h4><p>주 5회 점심 정기권·6/7/8월 스탬프 패스. 인스타 저장→재방문 연결.</p></div>
+      <div class="card2"><div class="lbl">D4 운영 메시지</div><h4>"빠른 점심·시원한 매장"</h4><p>여름 역풍 + 점심 60분 제약 동시 대응.</p></div>
+    </div>
+  </section>
+
+  <!-- E 신규 -->
+  <section>
+    <div class="q">E · 인식 보강 (신규) — 확성기·화제 폭발</div>
+    <h2>붐빔을 <em>"다들 찾는 집"으로</em> 키운다</h2>
+    <p>위 트랙이 수요(연료)와 채널(확성기 채널)을 만든다면, 이 트랙은 그 붐빔을 <strong>"많이 찾는 맛집" 인식으로 증폭</strong>한다 — 큰 전략의 핵심인데 기존 액션에 비어 있던 부분.</p>
+    <table>
+      <thead><tr><th>액션</th><th>실행</th><th class="center">역할</th></tr></thead>
+      <tbody>
+        <tr><td><strong>N1 오픈 첫 줄 만들기</strong></td><td>오픈 3~7일 집중 — 첫 100명 굿즈·맛집 인플 점심 초청·오픈 첫날 손님 몰기로 "오픈부터 줄 서는" 첫 그림 (덱 액션01·03 연결)</td><td class="center">연료+화제 폭발</td></tr>
+        <tr><td><strong>N2 "줄 서는 화제의 집" 콘텐츠</strong></td><td>피크 만석·단체석·웨이팅 줄을 저장각 릴스·인증샷으로 (붐빈다는 증거 퍼뜨리기). 일반 노출 톤 = "붐비는 화제"</td><td class="center">확성기</td></tr>
+        <tr><td><strong>N3 "많이 찾는" 신호 가시화</strong></td><td>NP 리뷰 수·저장 수·다이닝코드 순위·재방문율을 인기 증거로 누적·관리(KPI). 5월 플랜 KPI와 연결</td><td class="center">확성기</td></tr>
+        <tr><td><strong>N4 "강남 직장인 점심 성지" 손님·직원 후기</strong></td><td>회사 단체·직원 자발 인증 유도("우리 회사 다 가는 집"). 단체 만족 → 직원 발화(대가성 X = 합법)</td><td class="center">확성기</td></tr>
+        <tr><td><strong>N5 얼큰돼지우동 화제 한 방</strong></td><td>시그니처 행동 밈 릴스 1건(한촌설렁탕식 "최악의 국밥 메이트") → 화제 점프. 덱 한 방 모멘트와 연결</td><td class="center">화제 폭발</td></tr>
+      </tbody>
+    </table>
+    <div class="insight"><div class="lbl">왜 이게 빠지면 안 되나</div><p>연료(C)·확성기 채널(B)만 돌리면 "수요는 있는데 화제는 없는" 상태에 머문다. <strong>N2·N4(붐빈다는 증거)와 N5(한 방)가 있어야 "많이 찾는 맛집" 인식으로 점프</strong>한다 — 큰 전략의 실제 엔진.</p></div>
+  </section>
+
+  <!-- 우선순위 -->
+  <section>
+    <div class="q">실행 순서</div>
+    <h2>오픈 전 → 직후 <em>타임라인</em></h2>
+    <ol style="color:#d4d4d4;">
+      <li><strong>오픈 전(6월 1~2주)</strong>: A1 네이버예약 · A4 1인세트/포장 · B1 키워드 선점 · C1 공유오피스 매니저 · C5 식권대장 가맹 · D1 여름 메뉴 확정 · <strong>N1 오픈 첫 줄 준비</strong>(굿즈·인플 점심 섭외)</li>
+      <li><strong>오픈 직후(6월 3~4주)</strong>: <strong>N1 오픈 첫 줄 실행</strong> · A2 캐치테이블 · A3 직장인 예약 안내 · B2 인스타 · C2 더에셋 삼성 외 회사 시식 초청 · <strong>N2 줄 서는 화제 콘텐츠</strong> · <strong>N4 직장인 성지 손님·직원 후기</strong></li>
+      <li><strong>7~8월</strong>: <strong>N5 얼큰돼지우동 한 방</strong> · B3 NP/다이닝코드 순위 누적 · <strong>N3 인기 신호 KPI 관리</strong> · C3/C4 여러 회사 입주 빌딩·로펌 · D3 정기권</li>
+    </ol>
+    <div class="insight"><div class="lbl">순환 루프</div><p style="font-weight:600;">회사 단위 만족 → 직원 자발 발화(블라인드·슬랙) → 검색·저장 누적(인스타·네이버) → 다음 회사 유입 <span style="color:var(--accent);">↺</span></p></div>
+  </section>
+
+  <!-- 체크리스트 -->
+  <section>
+    <div class="q">남은 일</div>
+    <h2>실행 전 <em>확인 필요</em></h2>
+    <div class="checklist"><ul>
+      <li>☐ <strong>미례 메뉴판</strong> — 밀면·냉메뉴 보유 여부, 돼지국밥/얼큰돼지우동 단가(센텀·전포점)</li>
+      <li>☐ <strong>정확 검색량</strong> — 네이버 검색광고 키워드도구(로그인)로 강남역 점심·서초 돼지국밥·얼큰돼지우동 월 검색량</li>
+      <li>☐ <strong>앱 견적</strong> — 캐치테이블 웨이팅 전용 과금표·나우웨이팅 점주 비용(영업팀)</li>
+      <li>☐ <strong>공유오피스 입주사 명단</strong> — 운영사 비공개 → 현장 1층 안내판·커뮤니티 매니저(playwright 재시도 예정)</li>
+      <li>☐ <strong>경쟁 실측</strong> — 부산아지매·이가돼지국밥 서초역점 도보·점심 웨이팅·가격(플레이스 현장)</li>
+      <li>☐ 삼성타운 외부식당 이용 허용 비율 / 반경 식권대장 도입 기업 명단(가맹 후 영업담당)</li>
+    </ul></div>
+  </section>
+
+  <!-- 소스 -->
+  <section>
+    <div class="q">근거</div>
+    <h2>1차 소스</h2>
+    <div class="sources">
+      <div class="lbl">위치·회사</div>
+      <ul>
+        <li><a href="https://dorojuso.kr/1165010800113270000000001/">도로명주소 74길23</a> · <a href="https://www.fnnews.com/news/202403201735352699">더에셋=구 삼성물산 사옥</a> · 더에셋 입주 회사 <a href="https://dealsite.co.kr/articles/120836/002065">딜사이트</a> · 헤이딜러 <a href="https://kr.linkedin.com/company/prnd">LinkedIn</a> · 지멘스 <a href="https://www.incruit.com/company/1680220039/location">인크루트</a> · 아디다스 <a href="https://www.saramin.co.kr/zf_user/company-info/view/csn/dzg3djZVckxzVmR1Q1pBOEZRbkwrUT09">사람인</a> · 법무법인 동인 <a href="https://www.legaltimes.co.kr/news/articleView.html?idxno=79045">리걸타임즈</a> · 버드뷰 <a href="https://www.albamon.com/jobs/detail-company/0uBT1AVsFFAJda9BWFtRyw==">알바몬</a> · 베네통 <a href="http://www.jobkorea.co.kr/Recruit/GI_Read/30577577">잡코리아</a></li>
+      </ul>
+      <div class="lbl" style="margin-top:12px;">경쟁·앱·검색·합법성</div>
+      <ul>
+        <li>경쟁: <a href="https://www.diningcode.com/profile.php?rid=uz81W633u1Q3">안목 강남역삼점</a> · <a href="https://www.busanajimae.com/">부산아지매국밥</a> · <a href="http://www.hyundaiok.com/menu/01">현대옥</a> · <a href="https://www.nocutnews.co.kr/news/4437740">여름 점심 냉면 69.8%(노컷)</a></li>
+        <li>앱: <a href="https://www.ajunews.com/view/20230222130047601">캐치테이블 수수료(아주경제)</a> · <a href="https://www.mt.co.kr/future/2025/09/01/2025090114285797688">1,000만 회원(머니투데이)</a> · <a href="https://www.newsis.com/view/NISX20251110_0003397320">네이버지도 예약 탭(뉴시스)</a></li>
+        <li>검색: <a href="https://www.diningcode.com/list.dc?query=강남역+점심식사">다이닝코드 강남역 점심</a> · <a href="https://www.diningcode.com/list.dc?query=서초+돼지국밥">서초 돼지국밥</a> · 합법성 <a href="https://www.etnews.com/20240820000243">공정위 심사지침 12/1 시행</a></li>
+        <li>식권: <a href="https://sikdae.com/">식권대장</a> · <a href="https://monthly.newspim.com/news/view/1032/?yymm=2025-03">수수료 5%(뉴스핌)</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="closing">
+    <h2>정보는 온라인에서, <em>수요는 회사에서.</em></h2>
+    <p>발견(인스타→네이버)과 회사 침투(식권대장·할인·총무팀)가 한 바퀴로 돌면, 한 회사의 만족이 다음 회사 유입으로 이어진다. 다음 단계 = 6월 1주차 반경 매핑 + 공유오피스·더에셋 삼성 외 회사 컨택 + 여름 메뉴(밀면) 확정. — HIZ · 미례국밥 · 2026-05-27</p>
+  </div>
+
+</div>
+</body>
+</html>
